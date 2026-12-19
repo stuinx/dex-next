@@ -1,0 +1,11 @@
+{
+  "gateway": {
+    "source": "192.0.2.0/24",
+    "priority": 12000,
+    "table": 12000,
+    "routes": [
+      {"prefix": "198.51.100.0/24", "via": "192.0.2.254", "device": "eth1"},
+      {"prefix": "203.0.113.64/26", "block": true}
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "gateway": {"source":"192.0.2.0/24","table":12000,"priority":12000},
+  "domains": {
+    "listen":"192.0.2.1:53",
+    "defaultDNS":"192.0.2.53:53",
+    "nodes": {
+      "edge": {"type":"vless","endpoint":"203.0.113.20:443","serverName":"edge.example.net","wsPath":"/ws","uuidEnv":"DEX_EDGE_UUID"}
+    },
+    "rules": [
+      {"suffix":"internal.example","dns":"192.0.2.54:53","exit":"gateway"},
+      {"suffix":"media.example","dns":"192.0.2.53:53","exit":"edge"},
+      {"suffix":"local.media.example","dns":"192.0.2.54:53","exit":"direct"}
+    ]
+  }
+}
